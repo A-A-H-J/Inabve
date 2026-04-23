@@ -1,0 +1,121 @@
+/* ── Sistema de modales ── */
+:root {
+    --navy:      #0F1E3C;
+    --navy-mid:  #1C2F58;
+    --white:     #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray-100:  #EDEEF1;
+    --gray-200:  #D8DAE0;
+    --gray-400:  #9EA3B0;
+    --gray-600:  #5C6272;
+    --danger:    #B0292A;
+    --danger-bg: #FAEAEA;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,18,40,.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+    z-index: 500;
+}
+
+.modal--show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal__container {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(10,18,40,.3);
+    transform: translateY(16px) scale(.98);
+    transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+
+.modal--show .modal__container {
+    transform: translateY(0) scale(1);
+}
+
+.modal__title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    padding-bottom: .85rem;
+    border-bottom: 2px solid var(--gray-100);
+}
+
+/* Botón cerrar modal (X) */
+.modal__close {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+}
+
+/* ── Botón de confirmación principal ── */
+.confirmarBtn {
+    padding: .6rem 1.25rem;
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--navy);
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: var(--font-body);
+}
+
+.confirmarBtn:hover { background: var(--navy-mid); }
+
+/* ── Mensajes de error en formularios de modal ── */
+.form p#mensajeError,
+.form p#mensajeErrorActu,
+.mensajeErrorAgregar {
+    font-size: .82rem;
+    color: var(--danger);
+    margin: 0;
+    grid-column: 1/-1;
+}
+
+/* ── Confirmación de eliminación ── */
+.modal__container h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+/* ── Scrollbar en modal ── */
+.modal__container::-webkit-scrollbar { width: 4px; }
+.modal__container::-webkit-scrollbar-track { background: transparent; }
+.modal__container::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 2px; }
+
+/* ── form-buttons dentro de modales de confirmación ── */
+.modal__container .form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}

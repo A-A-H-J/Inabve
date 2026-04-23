@@ -1,0 +1,148 @@
+/* ── Header compartido ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --navy:      #0F1E3C;
+    --navy-mid:  #1C2F58;
+    --gold:      #C8951A;
+    --gold-light:#E5B44A;
+    --white:     #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray-200:  #D8DAE0;
+    --gray-600:  #5C6272;
+    --gray-800:  #2E3241;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--off-white);
+    color: var(--gray-800);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Barra superior ── */
+.encabezado {
+    background: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15,30,60,.3);
+}
+
+.titulo {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+/* Acento dorado izquierdo */
+.titulo::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.titulo h1 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: .01em;
+    line-height: 1.25;
+}
+
+/* ── Sub-barra de sección ── */
+.subencabezado {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: .6rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.subencabezado::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.subencabezado h1 {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+}
+
+/* ── Iconos de opciones ── */
+.opciones {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.opciones a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    transition: background .2s;
+    color: var(--white);
+}
+
+.opciones a:hover { background: rgba(255,255,255,.12); }
+
+.opciones img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+    opacity: .85;
+}
+
+.opciones a:hover img { opacity: 1; }
+
+/* Botón svg que no es enlace (abrirModalModulos) */
+.abrirModalModulos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    transition: background .2s;
+    cursor: pointer;
+    filter: brightness(0) invert(1);
+    opacity: .85;
+}
+
+.abrirModalModulos:hover {
+    background: rgba(255,255,255,.12);
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .encabezado { padding: 0 1rem; height: auto; min-height: 56px; flex-wrap: wrap; gap: .5rem; padding-top: .5rem; padding-bottom: .5rem; }
+    .titulo h1 { font-size: .88rem; }
+    .subencabezado { padding: .5rem 1rem; }
+    .opciones a, .abrirModalModulos { width: 34px; height: 34px; }
+    .opciones img { width: 18px; height: 18px; }
+}

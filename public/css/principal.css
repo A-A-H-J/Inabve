@@ -1,0 +1,247 @@
+/* ── Página principal: lista de cursos ── */
+:root {
+    --navy:       #0F1E3C;
+    --navy-mid:   #1C2F58;
+    --gold:       #C8951A;
+    --gold-light: #E5B44A;
+    --gold-pale:  #FDF3DC;
+    --white:      #FFFFFF;
+    --off-white:  #F7F8FA;
+    --gray-100:   #EDEEF1;
+    --gray-200:   #D8DAE0;
+    --gray-400:   #9EA3B0;
+    --gray-600:   #5C6272;
+    --gray-800:   #2E3241;
+    --danger:     #B0292A;
+    --danger-bg:  #FAEAEA;
+    --success:    #1A7A4A;
+    --success-bg: #E6F4ED;
+    --shadow-sm:  0 1px 4px rgba(15,30,60,.07);
+    --shadow-md:  0 4px 16px rgba(15,30,60,.11);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Layout ── */
+.contenido {
+    max-width: 860px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+}
+
+/* ── Buscador ── */
+.Buscador {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.search-wrapper {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.search-wrapper::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239EA3B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center/contain no-repeat;
+    flex-shrink: 0;
+}
+
+#texto-buscador { display: none; }
+
+#busqueda {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: .95rem;
+    color: var(--navy);
+    outline: none;
+    padding: 0;
+}
+
+#busqueda::placeholder { color: var(--gray-400); }
+
+/* ── Lista de cursos ── */
+#sugerencias { padding: .5rem 0; }
+
+.cursos {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background .15s;
+    gap: 1rem;
+    animation: fadeIn .3s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cursos:last-child { border-bottom: none; }
+.cursos:hover { background: var(--off-white); }
+
+.informacion { flex: 1; min-width: 0; }
+
+.tituloCurso {
+    display: block;
+    margin-bottom: .2rem;
+}
+
+.tituloCurso h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color .15s;
+}
+
+.cursos:hover .tituloCurso h2 { color: var(--gold); }
+
+.informacion p {
+    font-size: .84rem;
+    color: var(--gray-600);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Botones de acción del curso ── */
+.opcionesCursos {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    flex-shrink: 0;
+}
+
+.opcionesCursos img {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border-radius: 6px;
+    opacity: .55;
+    transition: opacity .15s, background .15s;
+    cursor: pointer;
+}
+
+.opcionesCursos img:hover {
+    opacity: 1;
+    background: var(--gray-100);
+}
+
+/* ── Formularios en modal ── */
+.form {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px 16px;
+    width: 100%;
+    align-items: center;
+}
+
+.form label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    text-align: right;
+}
+
+.form input,
+.form select,
+.form textarea {
+    padding: .6rem .9rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 7px;
+    background: var(--off-white);
+    color: var(--navy);
+    width: 100%;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--navy-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(28,47,88,.08);
+}
+
+.form textarea { resize: vertical; min-height: 80px; }
+
+#busqueda {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0;
+}
+
+.mensajeErrorAgregar,
+.form p { grid-column: 1/-1; font-size: .82rem; color: var(--danger); }
+
+.form-buttons {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+}
+
+.cancel {
+    padding: .6rem 1.4rem;
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+.cancel:hover { background: #f5d0d0; }
+
+.confirm {
+    padding: .6rem 1.4rem;
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--navy);
+    border: none;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+.confirm:hover {
+    background: var(--navy-mid);
+    box-shadow: 0 4px 12px rgba(15,30,60,.2);
+}
+
+.espacio-final { height: 60px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .contenido { padding: 0 .75rem; margin-top: 1.25rem; }
+    .form { grid-template-columns: 1fr; }
+    .form label { text-align: left; }
+    .form-buttons { flex-direction: column-reverse; }
+    .cancel, .confirm { width: 100%; justify-content: center; }
+    .cursos { padding: .9rem 1rem; }
+}
